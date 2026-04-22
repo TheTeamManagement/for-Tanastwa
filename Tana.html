@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tanatswa 💙</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(to bottom, skyblue, royalblue);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Name animation */
+h1 {
+    margin-top: 30px;
+    font-size: 34px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px #00bfff; }
+}
+
+/* Text */
+#text {
+    font-size: 18px;
+    max-width: 90%;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* Rose */
+.rose {
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00bfff, #1e90ff, #4169e1);
+    box-shadow: 0 0 25px rgba(0,0,255,0.6);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* Button */
+button {
+    padding: 12px 22px;
+    border: none;
+    background: white;
+    color: royalblue;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Hidden */
+#hidden {
+    display: none;
+    margin-top: 20px;
+}
+</style>
+
+<script>
+// 🔐 Password
+let pass = prompt("Enter password 💙");
+if(pass !== "2200") {
+    document.write("<h2 style='margin-top:20%'>Access Denied ❌</h2>");
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<h1>For TANATSWA 💖</h1>
+
+<div class="rose"></div>
+
+<p id="text"></p>
+
+<button onclick="showHidden()">Tap me 💙</button>
+
+<div id="hidden">
+    You’re honestly something special… and I’m really glad I have you 💙
+</div>
+
+<script>
+// Typing
+let msg = "I don’t always say everything perfectly, but I just want you to know you matter to me. Being around you feels calm, real, and different in a good way… and I truly appreciate having you in my life.";
+let i = 0;
+
+function type() {
+    if(i < msg.length){
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(type, 40);
+    }
+}
+type();
+
+function showHidden(){
+    document.getElementById("hidden").style.display = "block";
+}
+
+// Fix autoplay
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+});
+</script>
+
+</body>
+</html>
